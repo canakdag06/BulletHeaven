@@ -4,7 +4,7 @@ public enum EPoolType
     None = 0,
     BulletTrail = 1,
     Enemy = 2,
-    BloodDirectional = 3,
+    HitEffect = 3,
     Projectile = 5,
     ExpGem = 6,
     Thunderbolt = 7,

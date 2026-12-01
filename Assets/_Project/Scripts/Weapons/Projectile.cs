@@ -5,10 +5,6 @@ using BulletHeaven.Core;
 [RequireComponent(typeof(Collider))]
 public class Projectile : PoolableBehaviour
 {
-    [Header("Visuals")]
-    [SerializeField] private GameObject impactEffectPrefab;
-    [SerializeField] private float impactEffectLifetime = 1f;
-
     public override EPoolType PoolType => EPoolType.Projectile;
 
     private TrailRenderer _trail;
@@ -66,15 +62,6 @@ public class Projectile : PoolableBehaviour
 
         _hasHit = true;
         damageable.TakeDamage(_damage);
-        SpawnImpactEffect(other.ClosestPoint(transform.position));
         Release();
-    }
-
-    private void SpawnImpactEffect(Vector3 point)
-    {
-        if (!impactEffectPrefab) return;
-
-        GameObject effect = Instantiate(impactEffectPrefab, point, Quaternion.LookRotation(-_direction));
-        Destroy(effect, impactEffectLifetime);
     }
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(ParticleSystem))]
 public class HitEffect : PoolableBehaviour
 {
-    public override EPoolType PoolType => EPoolType.BloodDirectional;
+    public override EPoolType PoolType => EPoolType.HitEffect;
 
     private ParticleSystem _ps;
 

@@ -269,7 +269,7 @@ namespace BulletHeaven.Enemy
 
         private void SpawnHitEffect()
         {
-            HitEffect effect = PoolManager.Instance.Get(EPoolType.BloodDirectional) as HitEffect;
+            HitEffect effect = PoolManager.Instance.Get(EPoolType.HitEffect) as HitEffect;
             if (effect == null || PlayerTransform == null) return;
 
             Vector3 direction = (PlayerTransform.position - transform.position).normalized;
