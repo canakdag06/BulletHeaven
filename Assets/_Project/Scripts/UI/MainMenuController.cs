@@ -1,6 +1,4 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using BulletHeaven.Core;
@@ -10,7 +8,7 @@ namespace BulletHeaven.UI
 {
     /// <summary>
     /// Menu shell for the main menu scene. Play continues the saved level.
-    /// Levels lists every configured level and starts the one that is picked.
+    /// The level list lives in the scene and stays inactive until Levels is pressed.
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
@@ -20,17 +18,31 @@ namespace BulletHeaven.UI
         [SerializeField] private Button quitButton;
         [SerializeField] private LevelConfigSO levelConfig;
 
+        [Header("Level Select")]
+        [SerializeField] private GameObject levelSelect;
+        [SerializeField] private Button level1Button;
+        [SerializeField] private Button level2Button;
+        [SerializeField] private Button level3Button;
+        [SerializeField] private Button backButton;
+
         private ISaveService _saveService;
-        private GameObject _levelSelectRoot;
 
         private void Awake()
         {
             _saveService = new JsonSaveService();
+            levelSelect.SetActive(false);
 
             playButton.onClick.AddListener(Play);
             levelsButton.onClick.AddListener(ShowLevels);
             quitButton.onClick.AddListener(Quit);
-            BuildLevelSelect();
+            backButton.onClick.AddListener(ShowMain);
+
+            GameSaveData data = _saveService.Load();
+            int unlocked = Mathf.Max(1, data.UnlockedLevelIndex);
+            int count = LevelCount();
+            BindLevelButton(level1Button, 1, count, unlocked);
+            BindLevelButton(level2Button, 2, count, unlocked);
+            BindLevelButton(level3Button, 3, count, unlocked);
         }
 
         private void OnDestroy()
@@ -43,6 +55,13 @@ namespace BulletHeaven.UI
 
             if (quitButton != null)
                 quitButton.onClick.RemoveListener(Quit);
+
+            if (backButton != null)
+                backButton.onClick.RemoveListener(ShowMain);
+
+            ClearLevelButton(level1Button);
+            ClearLevelButton(level2Button);
+            ClearLevelButton(level3Button);
         }
 
         private void Play()
@@ -62,12 +81,12 @@ namespace BulletHeaven.UI
         private void ShowLevels()
         {
             SetMainButtonsVisible(false);
-            _levelSelectRoot.SetActive(true);
+            levelSelect.SetActive(true);
         }
 
         private void ShowMain()
         {
-            _levelSelectRoot.SetActive(false);
+            levelSelect.SetActive(false);
             SetMainButtonsVisible(true);
         }
 
@@ -86,37 +105,21 @@ namespace BulletHeaven.UI
             quitButton.gameObject.SetActive(visible);
         }
 
-        private void BuildLevelSelect()
+        private void BindLevelButton(Button button, int levelIndex, int count, int unlocked)
         {
-            _levelSelectRoot = new GameObject("Level Select", typeof(RectTransform));
-            _levelSelectRoot.transform.SetParent(transform, false);
+            bool exists = levelIndex <= count;
+            button.gameObject.SetActive(exists);
+            if (!exists)
+                return;
 
-            RectTransform root = _levelSelectRoot.GetComponent<RectTransform>();
-            root.anchorMin = Vector2.zero;
-            root.anchorMax = Vector2.one;
-            root.offsetMin = Vector2.zero;
-            root.offsetMax = Vector2.zero;
+            button.interactable = levelIndex <= unlocked;
+            button.onClick.AddListener(() => StartLevel(levelIndex));
+        }
 
-            RectTransform playRect = playButton.GetComponent<RectTransform>();
-            RectTransform levelsRect = levelsButton.GetComponent<RectTransform>();
-            float stride = playRect.anchoredPosition.y - levelsRect.anchoredPosition.y;
-            if (Mathf.Abs(stride) < 1f)
-                stride = playRect.sizeDelta.y + 60f;
-
-            GameSaveData data = _saveService.Load();
-            int unlocked = Mathf.Max(1, data.UnlockedLevelIndex);
-            int count = LevelCount();
-            float y = playRect.anchoredPosition.y + stride;
-
-            for (int i = 0; i < count; i++)
-            {
-                int levelIndex = i + 1;
-                CreateChoice(playButton, root, $"LEVEL {levelIndex}", y, levelIndex <= unlocked, () => StartLevel(levelIndex));
-                y -= stride;
-            }
-
-            CreateChoice(quitButton, root, "BACK", y, true, ShowMain);
-            _levelSelectRoot.SetActive(false);
+        private static void ClearLevelButton(Button button)
+        {
+            if (button != null)
+                button.onClick.RemoveAllListeners();
         }
 
         private int LevelCount()
@@ -125,34 +128,6 @@ namespace BulletHeaven.UI
                 return Mathf.Min(levelConfig.levels.Count, GameManager.MaxLevel);
 
             return GameManager.MaxLevel;
-        }
-
-        private static void CreateChoice(Button template, RectTransform parent, string label, float y, bool interactable, UnityAction onClick)
-        {
-            Button button = Instantiate(template, parent);
-            button.gameObject.SetActive(true);
-            button.name = label;
-
-            RectTransform source = template.GetComponent<RectTransform>();
-            RectTransform rect = button.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0.5f, 0.5f);
-            rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = source.sizeDelta;
-            rect.anchoredPosition = new Vector2(source.anchoredPosition.x, y);
-
-            Navigation navigation = button.navigation;
-            navigation.mode = Navigation.Mode.Automatic;
-            button.navigation = navigation;
-
-            button.onClick.RemoveAllListeners();
-            button.interactable = interactable;
-            if (interactable)
-                button.onClick.AddListener(onClick);
-
-            TextMeshProUGUI text = button.GetComponentInChildren<TextMeshProUGUI>();
-            if (text != null)
-                text.text = label;
         }
     }
 }
