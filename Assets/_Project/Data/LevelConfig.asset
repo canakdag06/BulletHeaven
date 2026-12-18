@@ -41,7 +41,7 @@ MonoBehaviour:
         weight: 40
       - enemy: {fileID: 11400000, guid: 6cd86bb7d54f8724488175e530e4fdd1, type: 2}
         weight: 30
-    levelTimerSec: 99999
+    levelTimerSec: 9999
     mapPrefab: {fileID: 7287694583744956005, guid: b530f0f5fa517d541807e4ce79b2b712, type: 3}
     playerSpawnPoint: {x: 0, y: 0, z: 0}
   - waveStages:
@@ -82,7 +82,7 @@ MonoBehaviour:
         weight: 20
       - enemy: {fileID: 11400000, guid: 6cd86bb7d54f8724488175e530e4fdd1, type: 2}
         weight: 10
-    levelTimerSec: 180
+    levelTimerSec: 10
     mapPrefab: {fileID: 2833051679408542892, guid: f728f7fd165c86640a7365c8f88ebfc3, type: 3}
     playerSpawnPoint: {x: 0, y: 0, z: 0}
   - waveStages:
@@ -107,6 +107,6 @@ MonoBehaviour:
       enemies:
       - enemy: {fileID: 11400000, guid: dca090721f217ce44a63fe058278b5e5, type: 2}
         weight: 100
-    levelTimerSec: 180
+    levelTimerSec: 10
     mapPrefab: {fileID: 475774088617684280, guid: 65ccc843ae279ee49b46eca8cc92ab43, type: 3}
     playerSpawnPoint: {x: 0, y: 0, z: 0}

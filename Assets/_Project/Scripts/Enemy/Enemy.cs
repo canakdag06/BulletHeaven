@@ -25,12 +25,14 @@ namespace BulletHeaven.Enemy
         [SerializeField] private MeshRenderer meshRenderer;
 
         [Header("Hit Flash")]
-        [SerializeField] private Color flashColor    = Color.red;
+        [SerializeField] private Color flashColor    = Color.white;
         [SerializeField] private float flashDuration = 0.25f;
+        [Tooltip("How long the flash takes to fade back out after the hold. 0 = instant.")]
+        [SerializeField, Min(0f)] private float flashFadeDuration = 0.1f;
         private MaterialPropertyBlock _propBlock;
         private Coroutine             _flashRoutine;
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-        private static readonly int ColorId     = Shader.PropertyToID("_Color");
+        private static readonly int FlashColorId  = Shader.PropertyToID("_FlashColor");
+        private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
 
         public NavMeshAgent      Agent           { get; private set; }
         public Collider          HitCollider     { get; private set; }
@@ -289,17 +291,33 @@ namespace BulletHeaven.Enemy
 
         private IEnumerator HitFlashRoutine()
         {
-            ApplyFlash(flashColor);
-            yield return new WaitForSeconds(flashDuration);
+            // Snap to a full-strength flash: the shader fully overrides the texture at amount 1.
+            SetFlash(flashColor, 1f);
+
+            if (flashDuration > 0f)
+                yield return new WaitForSeconds(flashDuration);
+
+            // Smoothly fade the flash back out so the enemy pops rather than blinks.
+            if (flashFadeDuration > 0f)
+            {
+                float t = 0f;
+                while (t < flashFadeDuration)
+                {
+                    t += Time.deltaTime;
+                    SetFlash(flashColor, 1f - (t / flashFadeDuration));
+                    yield return null;
+                }
+            }
+
             ClearHitFlash();
             _flashRoutine = null;
         }
 
-        private void ApplyFlash(Color albedo)
+        private void SetFlash(Color color, float amount)
         {
             meshRenderer.GetPropertyBlock(_propBlock);
-            _propBlock.SetColor(BaseColorId, albedo);
-            _propBlock.SetColor(ColorId, albedo);
+            _propBlock.SetColor(FlashColorId, color);
+            _propBlock.SetFloat(FlashAmountId, Mathf.Clamp01(amount));
             meshRenderer.SetPropertyBlock(_propBlock);
         }
 
