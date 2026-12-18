@@ -69,7 +69,6 @@ namespace BulletHeaven.Core
             }
 
             Instance = this;
-            DontDestroyOnLoad(gameObject);
 
             StateMachine = new GameStateMachine();
 
