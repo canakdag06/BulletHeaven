@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using BulletHeaven.Core.Save;
 using BulletHeaven.Loadout;
+using BulletHeaven.Statues;
 
 namespace BulletHeaven.Core
 {
@@ -20,6 +21,10 @@ namespace BulletHeaven.Core
         public LevelConfigSO LevelConfig => levelConfig;
 
         [SerializeField] private UpgradePoolSO upgradePool;
+
+        [Header("Statues")]
+        [SerializeField] private GameObject statuePrefab;
+        [SerializeField, Min(1)] private int statueCount = 3;
 
         // ── Persistent data ──────────────────────────────────────────────────
         public int TotalEnemiesDefeated { get; private set; }
@@ -57,6 +62,7 @@ namespace BulletHeaven.Core
         private bool _closingLevelUp;
         private bool _missingPoolWarned;
         private GameObject _currentMapInstance;
+        private readonly StatuePlacer _statuePlacer = new();
 
         // ── Lifecycle ────────────────────────────────────────────────────────
 
@@ -230,13 +236,17 @@ namespace BulletHeaven.Core
         {
             if (_currentMapInstance != null)
             {
+                // Disable first so the old NavMeshSurface leaves the world before statues are sampled.
+                _currentMapInstance.SetActive(false);
                 Destroy(_currentMapInstance);
                 _currentMapInstance = null;
             }
 
             LevelData data = levelConfig != null ? levelConfig.GetLevel(CurrentLevel) : null;
-            if (data?.mapPrefab != null)
-                _currentMapInstance = Instantiate(data.mapPrefab);
+            if (data?.mapPrefab == null) return;
+
+            _currentMapInstance = Instantiate(data.mapPrefab);
+            _statuePlacer.Place(statuePrefab, _currentMapInstance.transform, data.playerSpawnPoint, statueCount);
         }
 
         // ── Level flow ───────────────────────────────────────────────────────

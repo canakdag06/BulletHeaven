@@ -47,3 +47,5 @@ MonoBehaviour:
   enemySpawner: {fileID: 0}
   levelConfig: {fileID: 11400000, guid: 0d0824bf6a0a8e54195d1d0e428a5a5c, type: 2}
   upgradePool: {fileID: 11400000, guid: d5f6a7b84c2e4d1f9a0b3c6e7d8f1029, type: 2}
+  statuePrefab: {fileID: 743097263336016113, guid: d5cf229040a70ef4aa7033049561c75f, type: 3}
+  statueCount: 3

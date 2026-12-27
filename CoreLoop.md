@@ -146,7 +146,7 @@ Fazlar ayrı oturumlarda yapılabilir. Her faz bitince bu dosyadaki durum günce
 ### Faz 1 — Hedefi değiştir
 
 - [x] Timer ile kazanmayı kaldır.
-- [ ] Haritaya 3 heykel koy.
+- [x] Haritaya 3 heykel koy.
 - [ ] Dairede kalınca bar dolsun, çıkınca yavaş insin.
 - [ ] Üç heykel dolunca bölüm bitsin.
 
