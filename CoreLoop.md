@@ -147,8 +147,8 @@ Fazlar ayrı oturumlarda yapılabilir. Her faz bitince bu dosyadaki durum günce
 
 - [x] Timer ile kazanmayı kaldır.
 - [x] Haritaya 3 heykel koy.
-- [ ] Dairede kalınca bar dolsun, çıkınca yavaş insin.
-- [ ] Üç heykel dolunca bölüm bitsin.
+- [x] Dairede kalınca bar dolsun, çıkınca yavaş insin.
+- [x] Üç heykel dolunca bölüm bitsin.
 
 ### Faz 2 — Baskı ritmi
 
