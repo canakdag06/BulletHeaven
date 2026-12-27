@@ -56,6 +56,7 @@ namespace BulletHeaven.Core
         public List<WaveStage> waveStages;
 
         [Header("Timer")]
+        [Tooltip("Unused. Kept so existing LevelConfig assets stay intact. Win is no longer timer-based.")]
         [Min(1f)] public float levelTimerSec = 180f;
 
         [Header("Environment")]

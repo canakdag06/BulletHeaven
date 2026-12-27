@@ -584,7 +584,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6305212806803509769
 RectTransform:
   m_ObjectHideFlags: 0
@@ -717,9 +717,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletHeaven.UI.TimerDisplay
   timerText: {fileID: 8747530598065679513}
-  punchScale: 1.25
-  punchDuration: 0.4
-  urgencyColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &4976678840834928115
 GameObject:
   m_ObjectHideFlags: 0

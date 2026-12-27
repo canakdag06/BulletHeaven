@@ -209,11 +209,8 @@ namespace BulletHeaven.Core
             _pendingLevelUps = 0;
             Time.timeScale = 1f;
 
-            LevelData data = levelConfig != null ? levelConfig.GetLevel(CurrentLevel) : null;
-            float timer = data != null ? data.levelTimerSec : 180f;
-
-            RoundTimer = timer;
-            _lastSecondRecorded = Mathf.CeilToInt(timer);
+            RoundTimer = 0f;
+            _lastSecondRecorded = 0;
             EnemiesDefeatedThisRun = 0;
             OnRoundReset?.Invoke();
         }
