@@ -34,7 +34,7 @@ namespace BulletHeaven.Statues
 
             for (int i = 0; i < _chosen.Count; i++)
             {
-                Quaternion rotation = Quaternion.Euler(0f, -180f, 0f);
+                Quaternion rotation = Quaternion.Euler(0f, 0f, 0f);
                 Object.Instantiate(statuePrefab, _chosen[i], rotation, mapRoot);
             }
         }
