@@ -401,8 +401,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8a1d4e27b9f4c6a8e3d5f0a1b2c7d93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletHeaven.Statues.Statue
-  activationRadius: 4.5
-  fillDuration: 8
+  activationRadius: 7
+  fillDuration: 20
   drainSpeedFactor: 0.5
   bar: {fileID: 2100111001001001004}
   ringIdleColor: {r: 0.35, g: 0.85, b: 1, a: 0.9}

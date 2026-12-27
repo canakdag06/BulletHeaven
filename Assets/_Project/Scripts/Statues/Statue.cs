@@ -9,8 +9,8 @@ namespace BulletHeaven.Statues
     /// </summary>
     public class Statue : MonoBehaviour
     {
-        [SerializeField, Min(0.5f)] private float activationRadius = 4.5f;
-        [SerializeField, Min(0.1f)] private float fillDuration = 8f;
+        [SerializeField, Min(0.5f)] private float activationRadius = 7f;
+        [SerializeField, Min(0.1f)] private float fillDuration = 20f;
         [SerializeField, Range(0.05f, 1f)] private float drainSpeedFactor = 0.5f;
         [SerializeField] private StatueBar bar;
 
