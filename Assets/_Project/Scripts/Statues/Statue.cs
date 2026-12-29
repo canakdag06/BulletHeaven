@@ -18,17 +18,17 @@ namespace BulletHeaven.Statues
         [SerializeField] private Transform statueCircle;
         [Tooltip("Radius of Statue Circle when its local scale is 1. Current prefab matches activationRadius 7 at scale 1.")]
         [SerializeField, Min(0.01f)] private float statueCircleAuthoredRadius = 7f;
+        [SerializeField, Min(0.5f)] private float circleRevealRadius = 10f;
+        [SerializeField] private Color circleIdleColor = new(0.35f, 0.85f, 1f, 1f);
+        [SerializeField] private Color circleActiveColor = new(1f, 0.85f, 0.25f, 1f);
 
-        [Header("Ring")]
-        [SerializeField] private Color ringIdleColor = new(0.35f, 0.85f, 1f, 0.9f);
-        [SerializeField] private Color ringActiveColor = new(1f, 0.85f, 0.25f, 0.95f);
-        [SerializeField] private Color ringDoneColor = new(0.35f, 1f, 0.45f, 0.95f);
-        [SerializeField, Min(0.02f)] private float ringWidth = 0.12f;
-        [SerializeField, Min(8)] private int ringSegments = 48;
-
-        private LineRenderer _ring;
+        private ParticleSystem[] _circleSystems;
+        private ParticleSystem.Particle[] _particleBuffer;
         private float _progress;
         private bool _playerInside;
+        private bool _circleVisible = true;
+        private bool _circleColorInitialized;
+        private bool _circleColorInside;
 
         public bool IsActivated => _progress >= 1f;
         public float Progress => _progress;
@@ -38,8 +38,9 @@ namespace BulletHeaven.Statues
             if (bar == null)
                 bar = GetComponentInChildren<StatueBar>(true);
 
+            CacheCircleSystems();
             ApplyStatueCircleScale();
-            CreateRing();
+            SetCircleVisible(false);
             ApplyVisuals();
         }
 
@@ -60,9 +61,15 @@ namespace BulletHeaven.Statues
 
         private void Update()
         {
+            float distanceSqr = GetPlayerDistanceSqr();
+            SetCircleVisible(distanceSqr <= circleRevealRadius * circleRevealRadius);
+            TryDisableCircleWhenDead();
+
+            _playerInside = distanceSqr <= activationRadius * activationRadius;
+            ApplyCircleColor(_playerInside);
+
             if (IsActivated) return;
 
-            _playerInside = IsPlayerInside();
             float fillRate = 1f / fillDuration;
 
             if (_playerInside)
@@ -74,26 +81,20 @@ namespace BulletHeaven.Statues
             ApplyVisuals();
         }
 
-        private bool IsPlayerInside()
+        private float GetPlayerDistanceSqr()
         {
             Transform player = GameManager.Instance != null ? GameManager.Instance.PlayerTransform : null;
-            if (player == null) return false;
+            if (player == null) return float.PositiveInfinity;
 
             Vector3 delta = player.position - transform.position;
             delta.y = 0f;
-            return delta.sqrMagnitude <= activationRadius * activationRadius;
+            return delta.sqrMagnitude;
         }
 
         private void ApplyVisuals()
         {
             if (bar != null)
                 bar.SetProgress(_progress);
-
-            if (_ring == null) return;
-
-            Color color = IsActivated ? ringDoneColor : (_playerInside ? ringActiveColor : ringIdleColor);
-            _ring.startColor = color;
-            _ring.endColor = color;
         }
 
         private void ApplyStatueCircleScale()
@@ -104,41 +105,115 @@ namespace BulletHeaven.Statues
             statueCircle.localScale = new Vector3(scale, scale, scale);
         }
 
-        private void CreateRing()
+        private void CacheCircleSystems()
         {
-            var ringObject = new GameObject("ActivationRing");
-            ringObject.transform.SetParent(transform, false);
-            ringObject.transform.localPosition = new Vector3(0f, 0.05f, 0f);
+            if (statueCircle == null) return;
+            _circleSystems = statueCircle.GetComponentsInChildren<ParticleSystem>(true);
+        }
 
-            _ring = ringObject.AddComponent<LineRenderer>();
-            _ring.loop = true;
-            _ring.useWorldSpace = false;
-            _ring.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            _ring.receiveShadows = false;
-            _ring.widthMultiplier = ringWidth;
-            _ring.positionCount = ringSegments;
-            _ring.material = CreateRingMaterial();
+        private void ApplyCircleColor(bool inside)
+        {
+            if (_circleSystems == null) return;
+            if (_circleColorInitialized && _circleColorInside == inside) return;
 
-            for (int i = 0; i < ringSegments; i++)
+            _circleColorInitialized = true;
+            _circleColorInside = inside;
+
+            Color color = inside ? circleActiveColor : circleIdleColor;
+            for (int i = 0; i < _circleSystems.Length; i++)
             {
-                float angle = (i / (float)ringSegments) * Mathf.PI * 2f;
-                _ring.SetPosition(i, new Vector3(Mathf.Cos(angle) * activationRadius, 0f, Mathf.Sin(angle) * activationRadius));
+                ParticleSystem system = _circleSystems[i];
+                if (system == null) continue;
+
+                ParticleSystem.MainModule main = system.main;
+                main.startColor = color;
+                TintLivingParticles(system, color);
             }
         }
 
-        private static Material CreateRingMaterial()
+        private void TintLivingParticles(ParticleSystem system, Color color)
         {
-            Shader shader = Shader.Find("Sprites/Default");
-            if (shader == null)
-                shader = Shader.Find("Universal Render Pipeline/Unlit");
+            int count = system.particleCount;
+            if (count <= 0) return;
 
-            return new Material(shader);
+            if (_particleBuffer == null || _particleBuffer.Length < count)
+                _particleBuffer = new ParticleSystem.Particle[count];
+
+            int written = system.GetParticles(_particleBuffer);
+            for (int i = 0; i < written; i++)
+            {
+                Color current = _particleBuffer[i].startColor;
+                current.r = color.r;
+                current.g = color.g;
+                current.b = color.b;
+                _particleBuffer[i].startColor = current;
+            }
+
+            system.SetParticles(_particleBuffer, written);
+        }
+
+        private void SetCircleVisible(bool visible)
+        {
+            if (statueCircle == null || _circleVisible == visible) return;
+
+            _circleVisible = visible;
+
+            if (visible)
+            {
+                statueCircle.gameObject.SetActive(true);
+                PlayCircle();
+            }
+            else
+            {
+                StopCircleEmitting();
+            }
+        }
+
+        private void PlayCircle()
+        {
+            if (_circleSystems == null) return;
+
+            for (int i = 0; i < _circleSystems.Length; i++)
+                _circleSystems[i].Play(true);
+        }
+
+        private void StopCircleEmitting()
+        {
+            if (_circleSystems == null) return;
+
+            for (int i = 0; i < _circleSystems.Length; i++)
+                _circleSystems[i].Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
+        private void TryDisableCircleWhenDead()
+        {
+            if (_circleVisible || statueCircle == null || !statueCircle.gameObject.activeSelf)
+                return;
+
+            if (IsCircleAlive()) return;
+            statueCircle.gameObject.SetActive(false);
+        }
+
+        private bool IsCircleAlive()
+        {
+            if (_circleSystems == null) return false;
+
+            for (int i = 0; i < _circleSystems.Length; i++)
+            {
+                if (_circleSystems[i] != null && _circleSystems[i].IsAlive(true))
+                    return true;
+            }
+
+            return false;
         }
 
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = new Color(0.35f, 0.85f, 1f, 0.8f);
             Gizmos.DrawWireSphere(transform.position, activationRadius);
+
+            Gizmos.color = new Color(1f, 0.85f, 0.25f, 0.5f);
+            Gizmos.DrawWireSphere(transform.position, circleRevealRadius);
         }
     }
 }

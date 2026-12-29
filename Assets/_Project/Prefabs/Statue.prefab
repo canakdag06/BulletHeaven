@@ -86,17 +86,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8a1d4e27b9f4c6a8e3d5f0a1b2c7d93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletHeaven.Statues.Statue
-  activationRadius: 7
+  activationRadius: 5
   fillDuration: 20
   drainSpeedFactor: 0.5
   bar: {fileID: 2100111001001001004}
   statueCircle: {fileID: 2073472472256055676}
   statueCircleAuthoredRadius: 7
-  ringIdleColor: {r: 0.35, g: 0.85, b: 1, a: 0.9}
-  ringActiveColor: {r: 1, g: 0.85, b: 0.25, a: 0.95}
-  ringDoneColor: {r: 0.35, g: 1, b: 0.45, a: 0.95}
-  ringWidth: 0.12
-  ringSegments: 48
+  circleRevealRadius: 10
+  circleIdleColor: {r: 1, g: 1, b: 1, a: 0.101960786}
+  circleActiveColor: {r: 0, g: 0.6856394, b: 1, a: 0.101960786}
 --- !u!1 &864974889642214460
 GameObject:
   m_ObjectHideFlags: 0
