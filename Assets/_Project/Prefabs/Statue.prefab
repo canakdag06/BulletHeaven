@@ -540,18 +540,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: LanternGlow
       objectReference: {fileID: 0}
-    - target: {fileID: 1939049998684361330, guid: e4268c78cbc02284c91859a00fc9b58e, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1939049998684361330, guid: e4268c78cbc02284c91859a00fc9b58e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5438595423336307475, guid: e4268c78cbc02284c91859a00fc9b58e, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
