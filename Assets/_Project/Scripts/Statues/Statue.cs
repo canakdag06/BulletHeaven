@@ -22,6 +22,9 @@ namespace BulletHeaven.Statues
         [SerializeField] private Color circleIdleColor = new(0.35f, 0.85f, 1f, 1f);
         [SerializeField] private Color circleActiveColor = new(1f, 0.85f, 0.25f, 1f);
 
+        [Header("Lantern Glow")]
+        [SerializeField] private Transform lanternGlow;
+
         private ParticleSystem[] _circleSystems;
         private ParticleSystem.Particle[] _particleBuffer;
         private float _progress;
@@ -41,6 +44,7 @@ namespace BulletHeaven.Statues
             CacheCircleSystems();
             ApplyStatueCircleScale();
             SetCircleVisible(false);
+            SetLanternGlowActive(false);
             ApplyVisuals();
         }
 
@@ -61,14 +65,14 @@ namespace BulletHeaven.Statues
 
         private void Update()
         {
+            if (IsActivated) return;
+
             float distanceSqr = GetPlayerDistanceSqr();
             SetCircleVisible(distanceSqr <= circleRevealRadius * circleRevealRadius);
             TryDisableCircleWhenDead();
 
             _playerInside = distanceSqr <= activationRadius * activationRadius;
             ApplyCircleColor(_playerInside);
-
-            if (IsActivated) return;
 
             float fillRate = 1f / fillDuration;
 
@@ -79,6 +83,9 @@ namespace BulletHeaven.Statues
 
             _progress = Mathf.Clamp01(_progress);
             ApplyVisuals();
+
+            if (IsActivated)
+                CompleteActivation();
         }
 
         private float GetPlayerDistanceSqr()
@@ -95,6 +102,30 @@ namespace BulletHeaven.Statues
         {
             if (bar != null)
                 bar.SetProgress(_progress);
+        }
+
+        private void CompleteActivation()
+        {
+            SetLanternGlowActive(true);
+
+            if (bar != null)
+                bar.gameObject.SetActive(false);
+
+            _circleVisible = false;
+            if (statueCircle != null)
+                statueCircle.gameObject.SetActive(false);
+        }
+
+        private void SetLanternGlowActive(bool active)
+        {
+            if (lanternGlow == null) return;
+
+            lanternGlow.gameObject.SetActive(active);
+            if (!active) return;
+
+            ParticleSystem glow = lanternGlow.GetComponent<ParticleSystem>();
+            if (glow != null)
+                glow.Play(true);
         }
 
         private void ApplyStatueCircleScale()
