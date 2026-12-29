@@ -71,14 +71,14 @@ namespace BulletHeaven.Statues
             SetCircleVisible(distanceSqr <= circleRevealRadius * circleRevealRadius);
             TryDisableCircleWhenDead();
 
-            _playerInside = distanceSqr <= activationRadius * activationRadius;
+            _playerInside = IsPlayerAlive() && distanceSqr <= activationRadius * activationRadius;
             ApplyCircleColor(_playerInside);
 
             float fillRate = 1f / fillDuration;
 
             if (_playerInside)
                 _progress += fillRate * Time.deltaTime;
-            else
+            else if (IsPlayerAlive())
                 _progress -= fillRate * drainSpeedFactor * Time.deltaTime;
 
             _progress = Mathf.Clamp01(_progress);
@@ -96,6 +96,15 @@ namespace BulletHeaven.Statues
             Vector3 delta = player.position - transform.position;
             delta.y = 0f;
             return delta.sqrMagnitude;
+        }
+
+        private static bool IsPlayerAlive()
+        {
+            Transform player = GameManager.Instance != null ? GameManager.Instance.PlayerTransform : null;
+            if (player == null) return false;
+
+            PlayerHealth health = player.GetComponent<PlayerHealth>();
+            return health != null && !health.IsDead;
         }
 
         private void ApplyVisuals()
