@@ -29,6 +29,8 @@ namespace BulletHeaven.UI
 
         private void Awake()
         {
+            Application.targetFrameRate = 60;
+
             _saveService = new JsonSaveService();
             levelSelect.SetActive(false);
 

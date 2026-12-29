@@ -76,6 +76,8 @@ namespace BulletHeaven.Core
 
             Instance = this;
 
+            Application.targetFrameRate = 60;
+
             StateMachine = new GameStateMachine();
 
             _saveService = new JsonSaveService();
