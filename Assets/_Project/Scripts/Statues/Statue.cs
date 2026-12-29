@@ -14,6 +14,11 @@ namespace BulletHeaven.Statues
         [SerializeField, Range(0.05f, 1f)] private float drainSpeedFactor = 0.5f;
         [SerializeField] private StatueBar bar;
 
+        [Header("Statue Circle")]
+        [SerializeField] private Transform statueCircle;
+        [Tooltip("Radius of Statue Circle when its local scale is 1. Current prefab matches activationRadius 7 at scale 1.")]
+        [SerializeField, Min(0.01f)] private float statueCircleAuthoredRadius = 7f;
+
         [Header("Ring")]
         [SerializeField] private Color ringIdleColor = new(0.35f, 0.85f, 1f, 0.9f);
         [SerializeField] private Color ringActiveColor = new(1f, 0.85f, 0.25f, 0.95f);
@@ -33,8 +38,14 @@ namespace BulletHeaven.Statues
             if (bar == null)
                 bar = GetComponentInChildren<StatueBar>(true);
 
+            ApplyStatueCircleScale();
             CreateRing();
             ApplyVisuals();
+        }
+
+        private void OnValidate()
+        {
+            ApplyStatueCircleScale();
         }
 
         private void OnEnable()
@@ -83,6 +94,14 @@ namespace BulletHeaven.Statues
             Color color = IsActivated ? ringDoneColor : (_playerInside ? ringActiveColor : ringIdleColor);
             _ring.startColor = color;
             _ring.endColor = color;
+        }
+
+        private void ApplyStatueCircleScale()
+        {
+            if (statueCircle == null || statueCircleAuthoredRadius <= 0f) return;
+
+            float scale = activationRadius / statueCircleAuthoredRadius;
+            statueCircle.localScale = new Vector3(scale, scale, scale);
         }
 
         private void CreateRing()

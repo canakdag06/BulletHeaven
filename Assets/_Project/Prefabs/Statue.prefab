@@ -34,6 +34,7 @@ Transform:
   m_Children:
   - {fileID: 8875263274120237031}
   - {fileID: 2100111001001001002}
+  - {fileID: 2073472472256055676}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &9091679847512712767
@@ -73,6 +74,29 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: -0.1347722, y: 0, z: 0.04814649}
   m_TimeToStationary: 0.5
+--- !u!114 &3100222002002002001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743097263336016113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8a1d4e27b9f4c6a8e3d5f0a1b2c7d93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletHeaven.Statues.Statue
+  activationRadius: 7
+  fillDuration: 20
+  drainSpeedFactor: 0.5
+  bar: {fileID: 2100111001001001004}
+  statueCircle: {fileID: 2073472472256055676}
+  statueCircleAuthoredRadius: 7
+  ringIdleColor: {r: 0.35, g: 0.85, b: 1, a: 0.9}
+  ringActiveColor: {r: 1, g: 0.85, b: 0.25, a: 0.95}
+  ringDoneColor: {r: 0.35, g: 1, b: 0.45, a: 0.95}
+  ringWidth: 0.12
+  ringSegments: 48
 --- !u!1 &864974889642214460
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,6 +263,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletHeaven.Statues.StatueBar
   fill: {fileID: 2100111001001001024}
   progress: 0
+  fadeDuration: 0.5
 --- !u!1 &2100111001001001011
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,25 +414,65 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3100222002002002001
-MonoBehaviour:
+--- !u!1001 &4984200526472041205
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6485407719090282971}
+    m_Modifications:
+    - target: {fileID: 6390997344321161788, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_Name
+      value: Statue Circle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+--- !u!4 &2073472472256055676 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+  m_PrefabInstance: {fileID: 4984200526472041205}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743097263336016113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8a1d4e27b9f4c6a8e3d5f0a1b2c7d93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletHeaven.Statues.Statue
-  activationRadius: 7
-  fillDuration: 20
-  drainSpeedFactor: 0.5
-  bar: {fileID: 2100111001001001004}
-  ringIdleColor: {r: 0.35, g: 0.85, b: 1, a: 0.9}
-  ringActiveColor: {r: 1, g: 0.85, b: 0.25, a: 0.95}
-  ringDoneColor: {r: 0.35, g: 1, b: 0.45, a: 0.95}
-  ringWidth: 0.12
-  ringSegments: 48
-
