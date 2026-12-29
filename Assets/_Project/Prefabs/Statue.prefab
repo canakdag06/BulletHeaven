@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9091679847512712767}
   - component: {fileID: 755754735548819774}
   - component: {fileID: 3100222002002002001}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Statue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 8875263274120237031}
   - component: {fileID: 5551067273492691988}
   - component: {fileID: 8805439129109932066}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ GameObject:
   - component: {fileID: 2100111001001001002}
   - component: {fileID: 2100111001001001003}
   - component: {fileID: 2100111001001001004}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: ActivationBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -275,7 +275,7 @@ GameObject:
   - component: {fileID: 2100111001001001012}
   - component: {fileID: 2100111001001001013}
   - component: {fileID: 2100111001001001014}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -350,7 +350,7 @@ GameObject:
   - component: {fileID: 2100111001001001022}
   - component: {fileID: 2100111001001001023}
   - component: {fileID: 2100111001001001024}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -422,9 +422,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6485407719090282971}
     m_Modifications:
+    - target: {fileID: 88483777260059473, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1996834451461560505, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6390997344321161788, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
       propertyPath: m_Name
       value: Statue Circle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6390997344321161788, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6479865963154103177, guid: 270da606d3c4fe04f809c1a441e9b22f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -529,8 +541,16 @@ PrefabInstance:
       value: LanternGlow
       objectReference: {fileID: 0}
     - target: {fileID: 1939049998684361330, guid: e4268c78cbc02284c91859a00fc9b58e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1939049998684361330, guid: e4268c78cbc02284c91859a00fc9b58e, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5438595423336307475, guid: e4268c78cbc02284c91859a00fc9b58e, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
